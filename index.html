@@ -291,6 +291,7 @@ const form=()=>{
   f.oninput=()=>o.hidden=true;
   c.onclick=()=>navigator.clipboard.writeText(t.textContent).then(()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy text',2000)}).catch(()=>getSelection().selectAllChildren(t));
 };
+addEventListener('load',()=>nav.querySelectorAll('img').forEach(i=>i.loading='eager'));
 addEventListener('hashchange',()=>show());show(1);
 }
 </script>
