@@ -58,3 +58,15 @@ if ($('enq')) {
   c.onclick = () => navigator.clipboard.writeText(t.textContent).then(() => { c.textContent = 'Copied'; setTimeout(() => c.textContent = 'Copy text', 2000); }).catch(() => getSelection().selectAllChildren(t));
 }
 }
+/* WhatsApp chat: writes a message here, then opens WhatsApp with it */
+{
+  const b = document.getElementById('wbtn'), p = document.getElementById('wap'), t = document.getElementById('wat');
+  if (b) {
+    const open = o => { p.hidden = !o; b.setAttribute('aria-expanded', o); if (o) t.focus(); else b.focus(); };
+    b.onclick = () => open(p.hidden);
+    document.getElementById('wax').onclick = () => open(false);
+    p.addEventListener('keydown', e => { if (e.key == 'Escape') { e.stopPropagation(); open(false); } });
+    p.querySelectorAll('.waq button').forEach(q => q.onclick = () => { t.value = q.textContent + '. '; t.focus(); });
+    document.getElementById('wag').onclick = () => { const m = t.value.trim() || 'Hello Mantra, I would like some help with security.'; window.open('https://wa.me/2349024444550?text=' + encodeURIComponent(m), '_blank', 'noopener'); };
+  }
+}
