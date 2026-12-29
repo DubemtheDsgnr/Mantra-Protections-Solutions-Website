@@ -24,7 +24,14 @@ addEventListener('keydown', e => { if (e.key == 'Escape') close(); });
 addEventListener('load', () => nav.querySelectorAll('img').forEach(i => i.loading = 'eager'));
 
 /* moving photo heroes */
-if ($('vh')) $('vh').onclick = e => { const b = e.currentTarget, s = b.closest('.ph').classList.toggle('still'); b.classList.toggle('off', s); b.setAttribute('aria-label', s ? 'Play moving photos' : 'Pause moving photos'); };
+if ($('vh')) $('vh').onclick = e => { const b = e.currentTarget, s = b.closest('.hero').classList.toggle('still'); b.classList.toggle('off', s); b.setAttribute('aria-label', s ? 'Play moving photos' : 'Pause moving photos'); };
+
+/* the large photo follows the row you point at or tab to */
+document.querySelectorAll('.sg').forEach(g => g.querySelectorAll('.hp1').forEach(l => { const on = () => { g.querySelector('.on')?.classList.remove('on'); l.classList.add('on'); }; l.onpointerenter = on; l.addEventListener('focusin', on); }));
+
+/* what do you need to protect? */
+const FT = [...document.querySelectorAll('.ft1 button')], FP = [...document.querySelectorAll('.fp')];
+FT.forEach((b, i) => b.onclick = () => { FT.forEach((x, j) => x.setAttribute('aria-pressed', j == i)); FP.forEach((x, j) => x.classList.toggle('on', j == i)); });
 
 /* homepage slideshow */
 if ($('gs')) {
@@ -32,11 +39,10 @@ if ($('gs')) {
   const load = i => { const m = I[i % T.length].querySelector('img'); if (m?.dataset.src) { m.loading = 'eager'; if (m.dataset.srcset) m.srcset = m.dataset.srcset; m.src = m.dataset.src; delete m.dataset.src; } return m; };
   const run = i => { now = i = (i + T.length) % T.length;
     T.forEach((b, j) => { b.classList.remove('run'); b.setAttribute('aria-pressed', j == i); });
-    I.forEach((m, j) => { m.classList.toggle('show', j == i); m.inert = j != i; }); $('cur').textContent = '0' + (i + 1);
+    I.forEach((m, j) => { m.classList.toggle('show', j == i); m.inert = j != i; });
     const m = load(i), go = () => { load(i + 1); if (now == i) { void T[i].offsetWidth; T[i].classList.add('run'); } };
     if (!m || m.complete) go(); else { m.addEventListener('load', go, {once: true}); m.addEventListener('error', go, {once: true}); } };
   T.forEach((b, i) => { b.onclick = () => run(i); b.querySelector('i').onanimationend = () => run(now + 1); });
-  $('prev').onclick = () => run(now - 1); $('next').onclick = () => run(now + 1);
   hold.onclick = () => hold.setAttribute('aria-label', box.classList.toggle('hold') ? 'Play slideshow' : 'Pause slideshow');
   if (calm) hold.hidden = true;
   run(0);
